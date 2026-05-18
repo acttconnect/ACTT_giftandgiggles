@@ -1,0 +1,92 @@
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #d1d5db;
+    cursor: pointer;
+}
+
+.slider-dot.active {
+    background: #111827;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 30;
+}
+
+.group:hover .slider-btn {
+    opacity: 1;
+}  
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.85; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.pulse-icon {
+    animation: pulse 1.5s infinite;
+}
+
+/* Banner hover scale */
+.scale-hover {
+    transition: transform 0.4s ease;
+}
+.scale-hover:hover {
+    transform: scale(1.05);
+}
+
+.card-animated {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    will-change: transform;
+}
+
+/* Hover effect */
+.card-animated:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Floating animation (auto) */
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+.card-float {
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+/* Image zoom */
+.card-img {
+    transition: transform 0.4s ease;
+}
+.card-animated:hover .card-img {
+    transform: scale(1.1);
+}
